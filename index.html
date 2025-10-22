@@ -1,95 +1,122 @@
 <!DOCTYPE html>
 <html lang="pt-br">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-    <style>
-        body {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            height: 100vh;
-            font-size: 30px;
-            position: relative;
-            background: linear-gradient(35deg, rgb(200, 169, 17), rgb(93, 254, 48));
-            font-family: Arial, Helvetica, sans-serif
-        }
-        #certa, #errada {
-            display: none;
-            position: absolute;
-            top: 200px;
-            text-shadow: 2px 2px 3px gray;
-        }
-        #certa {
-            color: green;
-        }
-        #errada {
-            color: red;
-        }
-        button {
-            padding: 15px;
-            background-color: aqua;
-            border-radius: 10px;
-            margin: 10px;
-        }
-        #first {
-            position: absolute;
-            top: 90px;
-        }
-        button:hover {
-            background-color: cadetblue;
-            transition: 0.2s;
-        }
-        #restard {
-            display: none;
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quiz Aleatório</title>
+<style>
+  body {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    font-size: 25px;
+    background: linear-gradient(35deg, rgb(200, 169, 17), rgb(93, 254, 48));
+    font-family: Arial, Helvetica, sans-serif;
+  }
+  p {
+    margin-bottom: 20px;
+  }
+  button {
+    padding: 10px 15px;
+    margin: 5px;
+    border-radius: 8px;
+    cursor: pointer;
+    background-color: aqua;
+    border: none;
+  }
+  button:hover {
+    background-color: cadetblue;
+    transition: 0.2s;
+  }
+  #certa {
+    color: green;
+    margin-top: 20px;
+    display: none;
+  }
+  #errada {
+    color: red;
+    margin-top: 20px;
+    display: none;
+  }
+  #restart {
+    margin-top: 20px;
+    display: none;
+    padding: 10px 15px;
+    border-radius: 8px;
+    background-color: yellow;
+  }
+</style>
 </head>
 <body>
-    <p id="first">qual é a capital da Alemanha?</p>
-    <button id="btn3" onclick="berlin()">Berlin</button><br>
-    <button id="btn2" onclick="moscou()">Moscou</button><br>
-    <button id="btn1" onclick="roma()">Roma</button><br>
-    <button id="restard" onclick="restard()">Deseja reiniciar?</button>
-    <p id="certa">resposta certa!✔</p>
-    <p id="errada">resposta errada.</p>
-</body>
+
+<h1>Quiz Aleatório</h1>
+<p id="pergunta"></p>
+<div id="botoes"></div>
+<h4 id="certa">Resposta certa! ✔</h4>
+<h4 id="errada">Resposta errada. ❌</h4>
+<button id="restart" onclick="iniciarQuiz()">Reiniciar Quiz</button>
+
 <script>
-    function berlin() {
-        document.getElementById("certa").style.display = "block";
-        document.getElementById("errada").style.display = "none";
-        document.getElementById("btn3").style.display = "none";
-        document.getElementById("btn2").style.display = "none";
-        document.getElementById("btn1").style.display = "none";
-        document.getElementById("restard").style.display = "block";
-    }
+const quiz = [
+  { pergunta: "Qual é a capital da Alemanha?", opcoes: ["Berlim", "Moscou", "Roma"], correta: "Berlim" },
+  { pergunta: "Qual é o país mais extenso do mundo em área territorial?", opcoes: ["Canadá", "Rússia", "China"], correta: "Rússia" },
+  { pergunta: "Qual é a capital do Canadá?", opcoes: ["Toronto", "Montreal", "Ottawa"], correta: "Ottawa" },
+  { pergunta: "O rio Nilo passa por qual continente?", opcoes: ["Ásia", "Austrália", "África"], correta: "África" },
+  { pergunta: "Qual país é conhecido como a “terra do sol nascente”?", opcoes: ["Japão", "China", "Coreia do Sul"], correta: "Japão" },
+  { pergunta: "Em que continente fica o deserto do Saara?", opcoes: ["Ásia", "África", "Europa"], correta: "África" }
+];
 
-    function moscou() {
-        document.getElementById("errada").style.display = "block";
-        document.getElementById("certa").style.display = "none";
-        document.getElementById("btn3").style.display = "none";
-        document.getElementById("btn2").style.display = "none";
-        document.getElementById("btn1").style.display = "none";
-        document.getElementById("restard").style.display = "block";
-    }
+const perguntaElemento = document.getElementById("pergunta");
+const botoesDiv = document.getElementById("botoes");
+const certa = document.getElementById("certa");
+const errada = document.getElementById("errada");
+const restartBtn = document.getElementById("restart");
 
-    function roma() {
-        document.getElementById("errada").style.display = "block";
-        document.getElementById("certa").style.display = "none";
-        document.getElementById("btn3").style.display = "none";
-        document.getElementById("btn2").style.display = "none";
-        document.getElementById("btn1").style.display = "none";
-        document.getElementById("restard").style.display = "block";
-    }
+function sorteio(max) {
+  return Math.floor(Math.random() * max);
+}
 
-    function restard() {
-        document.getElementById("btn3").style.display = "block";
-        document.getElementById("btn2").style.display = "block";
-        document.getElementById("btn1").style.display = "block";
-        document.getElementById("restard").style.display = "none";
-        document.getElementById("certa").style.display = "none";
-        document.getElementById("errada").style.display = "none";
-    }
+function mostrarPergunta() {
+  // Limpar botões e mensagens
+  botoesDiv.innerHTML = "";
+  certa.style.display = "none";
+  errada.style.display = "none";
+  restartBtn.style.display = "none";
+
+  // Sortear uma pergunta
+  const indice = sorteio(quiz.length);
+  const questao = quiz[indice];
+
+  perguntaElemento.textContent = questao.pergunta;
+
+  // Criar botões das opções
+  questao.opcoes.forEach(opcao => {
+    const btn = document.createElement("button");
+    btn.textContent = opcao;
+    btn.onclick = () => {
+      if(opcao === questao.correta) {
+        certa.style.display = "block";
+        errada.style.display = "none";
+      } else {
+        errada.style.display = "block";
+        certa.style.display = "none";
+      }
+      restartBtn.style.display = "inline-block";
+    };
+    botoesDiv.appendChild(btn);
+  });
+}
+
+// Função para iniciar/reiniciar quiz
+function iniciarQuiz() {
+  mostrarPergunta();
+}
+
+// Inicia o quiz na primeira vez
+iniciarQuiz();
 </script>
-</html>  
+
+</body>
+</html>
