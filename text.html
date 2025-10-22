@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            font-size: 30px;
+            position: relative;
+            background: linear-gradient(35deg, rgb(200, 169, 17), rgb(93, 254, 48));
+            font-family: Arial, Helvetica, sans-serif
+        }
+        #certa, #errada {
+            display: none;
+            position: absolute;
+            top: 200px;
+            text-shadow: 2px 2px 3px gray;
+        }
+        #certa {
+            color: green;
+        }
+        #errada {
+            color: red;
+        }
+        button {
+            padding: 15px;
+            background-color: aqua;
+            border-radius: 10px;
+            margin: 10px;
+        }
+        #first {
+            position: absolute;
+            top: 90px;
+        }
+        button:hover {
+            background-color: cadetblue;
+            transition: 0.2s;
+        }
+        #restard {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <p id="first">qual é a capital da Alemanha?</p>
+    <button id="btn3" onclick="berlin()">Berlin</button><br>
+    <button id="btn2" onclick="moscou()">Moscou</button><br>
+    <button id="btn1" onclick="roma()">Roma</button><br>
+    <button id="restard" onclick="restard()">Deseja reiniciar?</button>
+    <p id="certa">resposta certa!✔</p>
+    <p id="errada">resposta errada.</p>
+</body>
+<script>
+    function berlin() {
+        document.getElementById("certa").style.display = "block";
+        document.getElementById("errada").style.display = "none";
+        document.getElementById("btn3").style.display = "none";
+        document.getElementById("btn2").style.display = "none";
+        document.getElementById("btn1").style.display = "none";
+        document.getElementById("restard").style.display = "block";
+    }
+
+    function moscou() {
+        document.getElementById("errada").style.display = "block";
+        document.getElementById("certa").style.display = "none";
+        document.getElementById("btn3").style.display = "none";
+        document.getElementById("btn2").style.display = "none";
+        document.getElementById("btn1").style.display = "none";
+        document.getElementById("restard").style.display = "block";
+    }
+
+    function roma() {
+        document.getElementById("errada").style.display = "block";
+        document.getElementById("certa").style.display = "none";
+        document.getElementById("btn3").style.display = "none";
+        document.getElementById("btn2").style.display = "none";
+        document.getElementById("btn1").style.display = "none";
+        document.getElementById("restard").style.display = "block";
+    }
+
+    function restard() {
+        document.getElementById("btn3").style.display = "block";
+        document.getElementById("btn2").style.display = "block";
+        document.getElementById("btn1").style.display = "block";
+        document.getElementById("restard").style.display = "none";
+        document.getElementById("certa").style.display = "none";
+        document.getElementById("errada").style.display = "none";
+    }
+</script>
+</html>  
